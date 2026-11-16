@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Portfolio of Achyut Komarthi, QA Engineer with 4 years of experience in manual testing and Java Selenium automation.">
+  <meta property="og:title" content="Achyut Komarthi | QA Automation Engineer">
+  <meta property="og:description" content="QA Engineer portfolio featuring Selenium Java automation, testing experience and projects.">
+  <meta property="og:type" content="website">
+  <title>Achyut Komarthi | QA Automation Engineer</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #0d1b2d;
+      --card: #102238;
+      --card-hover: #142b43;
+      --primary: #38bdf8;
+      --accent: #8b9cfb;
+      --text: #f1f5f9;
+      --muted: #a8b6c8;
+      --border: rgba(148, 163, 184, .17);
+      --max-width: 1120px;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .container { width: min(90%, var(--max-width)); margin-inline: auto; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--primary); }
+    .section { padding: 88px 0; }
+    .section-alt {
+      background: rgba(13, 27, 45, .58);
+      border-block: 1px solid var(--border);
+    }
+    .section-heading { margin-bottom: 34px; }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -.7px;
+      margin-bottom: 10px;
+    }
+    .section-title span { color: var(--primary); }
+    .section-subtitle { color: var(--muted); max-width: 720px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(56, 189, 248, .28);
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(56, 189, 248, .08);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 17, 31, .92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -.4px;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Buttons and cards */
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 19px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #04111d;
+      font-size: .9rem;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: #7dd3fc; }
+    .btn-secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: rgba(56, 189, 248, .5);
+    }
+    .btn-secondary:hover { color: var(--primary); background: rgba(56, 189, 248, .08); }
+    .text-link { color: var(--primary); font-weight: 700; }
+    .text-link:hover { text-decoration: underline; }
+    .card {
+      background: linear-gradient(145deg, rgba(16, 34, 56, .96), rgba(13, 27, 45, .96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, .42); transform: translateY(-3px); }
+
+    /* Hero */
+    .hero { padding: 78px 0 88px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .8fr;
+      align-items: center;
+      gap: 64px;
+    }
+    .hero h1 {
+      max-width: 760px;
+      margin-bottom: 12px;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+    .hero h1 span {
+      color: var(--primary);
+      display: block;
+    }
+    .hero h2 {
+      color: #d5e2ef;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      margin-bottom: 16px;
+      font-weight: 650;
+    }
+    .hero-copy { color: var(--muted); max-width: 690px; font-size: 1rem; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 23px; }
+    .social-links a { color: #c4d2e1; font-size: .9rem; font-weight: 650; }
+    .social-links a:hover { color: var(--primary); }
+    .profile-wrap { display: grid; place-items: center; }
+    .profile-frame {
+      width: min(290px, 72vw);
+      aspect-ratio: 1;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), var(--accent));
+      box-shadow: 0 12px 48px rgba(56, 189, 248, .13);
+    }
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 5px solid var(--bg);
+      border-radius: 50%;
+      background: var(--card);
+    }
+    .profile-note { color: var(--muted); font-size: .8rem; margin-top: 15px; text-align: center; }
+
+    /* About */
+    .about-copy { max-width: 900px; color: var(--muted); }
+    .about-copy p + p { margin-top: 14px; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .stat-card { padding: 22px; text-align: center; }
+    .stat-card strong { display: block; color: var(--primary); font-size: 1.8rem; line-height: 1.3; }
+    .stat-card span { color: var(--muted); font-size: .86rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card { padding: 23px; }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 15px; }
+    .skill-card h3::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 10px 2px 0;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags span {
+      padding: 6px 10px;
+      color: #dce8f4;
+      background: rgba(56, 189, 248, .075);
+      border: 1px solid rgba(56, 189, 248, .16);
+      border-radius: 7px;
+      font-size: .78rem;
+      font-weight: 550;
+    }
+
+    /* Experience */
+    .timeline { display: grid; gap: 18px; }
+    .timeline-card { padding: 28px; }
+    .timeline-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 17px;
+    }
+    .timeline-card h3 { font-size: 1.15rem; }
+    .timeline-card h4 { color: var(--primary); font-size: .94rem; font-weight: 650; margin-top: 3px; }
+    .date {
+      color: #c3bfff;
+      background: rgba(139, 156, 251, .1);
+      border: 1px solid rgba(139, 156, 251, .2);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: .77rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timeline-card ul, .project-card ul { padding-left: 20px; color: var(--muted); }
+    .timeline-card li, .project-card li { margin: 8px 0; padding-left: 3px; }
+
+    /* Projects */
+    .project-card { padding: 30px; max-width: 100%; }
+    .project-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .project-intro { color: var(--muted); max-width: 900px; }
+    .project-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .project-visual {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(4, 13, 24, .55);
+    }
+    .project-visual h4 { margin-bottom: 14px; font-size: .95rem; }
+    .architecture {
+      display: grid;
+      gap: 8px;
+      text-align: center;
+    }
+    .architecture span {
+      display: block;
+      padding: 9px 12px;
+      color: #dceaf7;
+      border: 1px solid rgba(56, 189, 248, .25);
+      background: rgba(56, 189, 248, .07);
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    .architecture b { color: var(--primary); line-height: 1; }
+    .project-media {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .project-media figure { min-width: 0; }
+    .project-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .project-media figcaption { color: var(--muted); font-size: .76rem; margin-top: 6px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+    /* Education */
+    .education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .education-card { padding: 23px; }
+    .education-card h3 { color: var(--primary); font-size: 1rem; margin-bottom: 8px; }
+    .education-card p { color: var(--muted); font-size: .9rem; }
+    .education-card p strong { color: var(--text); }
+
+    /* Contact */
+    .contact-card { padding: 30px; max-width: 760px; }
+    .contact-card p { color: var(--muted); margin: 12px 0; overflow-wrap: anywhere; }
+    .contact-card strong { color: var(--text); display: inline-block; min-width: 105px; }
+    .contact-card a { color: var(--primary); font-weight: 650; }
+    .contact-card a:hover { text-decoration: underline; }
+    footer {
+      padding: 30px 15px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+    }
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 18px 5% 22px;
+        background: #0b192a;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 28px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .section { padding: 66px 0; }
+      .hero { padding: 55px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .profile-wrap { grid-row: 1; }
+      .profile-frame { width: 205px; }
+      .hero-copy { margin-inline: auto; }
+      .button-row, .social-links { justify-content: center; }
+      .stat-grid, .skills-grid, .education-grid, .project-layout { grid-template-columns: 1fr; }
+      .timeline-card, .project-card, .contact-card { padding: 22px; }
+      .project-media { grid-template-columns: 1fr; }
+      .section-heading { margin-bottom: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Achyut V C S Prasad.<span>Komarthi</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu"
+              aria-controls="navLinks" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">QA Automation Engineer</div>
+          <h1>Hi, I'm <span>Achyut Komarthi</span></h1>
+          <h2>Quality Assurance | Java | Selenium Automation</h2>
+          <p class="hero-copy">
+            QA Engineer with 4 years of experience in manual and automation testing.
+            Experienced in Java, Selenium WebDriver, TestNG and Maven, with hands-on
+            work in reusable automation frameworks, functional testing and regression testing.
+          </p>
+          <div class="button-row">
+            <a class="btn" href="assets/resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+          </div>
+          <div class="social-links" aria-label="Social profiles">
+            <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/achyutgitgit/SeleniumProject" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="profile-wrap">
+          <div>
+            <div class="profile-frame">
+              <img src="assets/profile.jpg" alt="Portrait of Achyut Komarthi" width="290" height="290">
+            </div>
+            <p class="profile-note">Software Quality • Test Automation • Continuous Learning</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">About <span>Me</span></h2>
+          <p class="section-subtitle">Professional background and testing experience.</p>
+        </div>
+        <div class="about-copy">
+          <p>
+            I am a QA Engineer at Tata Consultancy Services (TCS), working in the education
+            and certification domain on the Pearson VUE project. My experience includes
+            functional testing, monthly regression testing across Browser and Desktop editions,
+            defect investigation and test case design.
+          </p>
+          <p>
+            I also develop and maintain UI automation scripts using Java and Selenium WebDriver,
+            applying the Page Object Model and integrating TestNG and Maven. I work with
+            automation execution tools and collaborate with cross-functional teams through
+            Agile ceremonies.
+          </p>
+        </div>
+        <div class="stat-grid">
+          <div class="card stat-card"><strong>4+</strong><span>Years of Experience</span></div>
+          <div class="card stat-card"><strong>Java</strong><span>Automation Language</span></div>
+          <div class="card stat-card"><strong>Manual + Automation</strong><span>Testing Experience</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Technical <span>Skills</span></h2>
+          <p class="section-subtitle">Tools, frameworks and practices used in testing and automation.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <h3>Programming & Query Languages</h3>
+            <div class="tags"><span>Java</span><span>SQL</span><span>C</span></div>
+          </article>
+          <article class="card skill-card">
+            <h3>Automation Frameworks</h3>
+            <div class="tags"><span>Selenium WebDriver</span><span>TestNG</span><span>Cucumber</span><span>Page Object Model</span><span>Data-Driven Testing</span></div>
+          </article>
+          <article class="card skill-card">
+            <h3>Build & Execution Tools</h3>
+            <div class="tags"><span>Maven</span><span>Jenkins</span><span>TeamCity</span></div>
+          </article>
+          <article class="card skill-card">
+            <h3>Version Control</h3>
+            <div class="tags"><span>Git</span><span>GitHub</span></div>
+          </article>
+          <article class="card skill-card">
+            <h3>Testing & Reporting</h3>
+            <div class="tags"><span>Functional Testing</span><span>Regression Testing</span><span>Cross-Browser Testing</span><span>Extent Reports</span><span>Failure Screenshots</span><span>TestNG Listeners</span><span>JSON</span></div>
+          </article>
+          <article class="card skill-card">
+            <h3>Test Management & Productivity</h3>
+            <div class="tags"><span>Jira</span><span>VersionOne</span><span>Agile / Scrum</span><span>GitHub Copilot</span><span>Atlassian Rovo</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Professional <span>Experience</span></h2>
+          <p class="section-subtitle">QA experience at Tata Consultancy Services.</p>
+        </div>
+        <div class="timeline">
+          <article class="card timeline-card">
+            <div class="timeline-top">
+              <div>
+                <h3>Tata Consultancy Services (TCS)</h3>
+                <h4>QA Engineer | Pearson VUE</h4>
+              </div>
+              <span class="date">2023 – Present</span>
+            </div>
+            <ul>
+              <li>Execute functional and monthly regression testing across Browser and Desktop editions, validating new features and critical bug fixes.</li>
+              <li>Design, maintain and execute manual test cases based on functional requirements and edge-case scenarios.</li>
+              <li>Develop and maintain Java-based Selenium automation scripts for feature validation and defect verification.</li>
+              <li>Reproduce, investigate and validate production defects, documenting findings and tracking issues in Jira.</li>
+              <li>Monitor automated test executions in TeamCity and analyze failures to support defect investigation.</li>
+              <li>Validate exam workflows across client environments using Azure Virtual Machines.</li>
+              <li>Participate in Agile ceremonies, collaborate with cross-functional teams and demonstrate new features to clients when required.</li>
+            </ul>
+          </article>
+          <article class="card timeline-card">
+            <div class="timeline-top">
+              <div>
+                <h3>Tata Consultancy Services (TCS)</h3>
+                <h4>QA Associate | Pearson VUE – VSS Team</h4>
+              </div>
+              <span class="date">2022 – 2023</span>
+            </div>
+            <ul>
+              <li>Performed functional testing of VSS web applications and reported defects to support application quality.</li>
+              <li>Performed SQL-based data validation to verify backend data and application integrity.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Featured <span>Project</span></h2>
+          <p class="section-subtitle">Hands-on UI automation framework development.</p>
+        </div>
+        <article class="card project-card">
+          <h3>E-Commerce Web Application – Selenium Java Automation Framework</h3>
+          <p class="project-intro">
+            A reusable UI automation framework built to validate key e-commerce workflows
+            using Java, Selenium WebDriver and TestNG.
+          </p>
+
+          <ul>
+            <li>Developed a modular UI automation framework using Java, Selenium WebDriver, TestNG, Maven, and Page Object Model (POM).</li>
+            <li>Automated critical e-commerce workflows, including Add to Cart, checkout, order confirmation, and negative test validations.</li>
+            <li>Implemented explicit waits, reusable utility functions, and TestNG listeners to improve execution stability and capture failure screenshots.</li>
+            <li>Engineered JSON and TestNG data-driven testing suites paired with Extent Reports for clear visual execution dashboards.</li>
+            <li>Maintained and version-controlled the entire source framework using Git and GitHub.</li>
+            <li>Configured a parameterized Jenkins job to trigger automation test execution.</li>
+            <li>Added Cucumber-based BDD scenarios using Gherkin syntax to express test workflows in clear, business-readable language.</li>
+          </ul>
+          <div class="tags" aria-label="Project technologies">
+            <span>Java</span><span>Selenium</span><span>TestNG</span><span>Maven</span>
+            <span>Cucumber</span><span>Jenkins</span><span>GitHub</span>
+          </div>
+          <div class="project-links">
+            <a class="btn" href="https://github.com/achyutgitgit/SeleniumProject" target="_blank" rel="noopener noreferrer">View Project on GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/achyutgitgit" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          </div>
+
+          <!-- Framework overview is hidden until the actual architecture details are ready.
+          <aside class="project-visual" aria-label="Automation framework architecture">
+            <h4>Framework Overview</h4>
+            <div class="architecture">
+              <span>TestNG Test Classes</span><b aria-hidden="true">↓</b>
+              <span>Page Object Model (Page Classes)</span><b aria-hidden="true">↓</b>
+              <span>Utilities • Waits • Test Data</span><b aria-hidden="true">↓</b>
+              <span>Selenium WebDriver</span><b aria-hidden="true">↓</b>
+              <span>Extent Reports • Failure Screenshots</span>
+            </div>
+          </aside>
+          -->
+
+          <!--
+          <div class="project-media">
+            <figure>
+              <img src="assets/project-report.png" alt="Placeholder for a screenshot of the project's Extent Report" loading="lazy">
+              <figcaption>Replace with an actual Extent Report screenshot.</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/project-execution.png" alt="Placeholder for a screenshot of the project's test execution" loading="lazy">
+              <figcaption>Replace with an actual test execution or Jenkins screenshot.</figcaption>
+            </figure>
+          </div>
+          -->
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Education & <span>Certifications</span></h2>
+          <p class="section-subtitle">Academic background and professional learning.</p>
+        </div>
+        <div class="education-grid">
+          <article class="card education-card">
+            <h3>Certification</h3>
+            <p><strong>Selenium WebDriver with Java</strong></p>
+            <p>Rahul Shetty Academy</p>
+          </article>
+          <article class="card education-card">
+            <h3>Bachelor of Technology</h3>
+            <p><strong>Electronics and Communication Engineering</strong></p>
+            <p>Graduated: 2022 | CGPA: 7.00 / 10</p>
+          </article>
+          <article class="card education-card">
+            <h3>Diploma</h3>
+            <p><strong>Electronics and Communication</strong></p>
+            <p>2016 – 2019 | Percentage: 85%</p>
+          </article>
+          <article class="card education-card">
+            <h3>SSC</h3>
+            <p><strong>Secondary School Certificate</strong></p>
+            <p>2015 – 2016 | CGPA: 9.2 / 10</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Get in <span>Touch</span></h2>
+          <p class="section-subtitle">For QA Automation Engineer opportunities and professional connections.</p>
+        </div>
+        <div class="card contact-card">
+          <p><strong>Email</strong> <a href="mailto:komarthiachyut@gmail.com">komarthiachyut@gmail.com</a></p>
+          <p><strong>Location</strong> Hyderabad, India</p>
+          <p><strong>LinkedIn</strong> <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener noreferrer">View LinkedIn Profile ↗</a></p>
+          <p><strong>GitHub</strong> <a href="https://github.com/achyutgitgit/SeleniumProject" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a></p>
+          <div class="button-row">
+            <a class="btn btn-secondary" href="mailto:komarthiachyut@gmail.com">Send Me an Email ✉</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Achyut Komarthi. All rights reserved.</p>
+    <a class="back-top" href="#top">Back to Top ↑</a>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      menuButton.textContent = "☰";
+    }
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
